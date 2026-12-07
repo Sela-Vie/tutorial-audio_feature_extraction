@@ -21,6 +21,7 @@ Produced by `preprocessing-01-framing.ipynb`. Its arrays have the same row count
 | Member | Shape | Dtype | Description |
 |---|---|---|---|
 | `frame` | `(n_frames, 400)` | `float32` | Audio samples for each frame. |
+| `is_silent` | `(n_frames,)` | `bool` | `True` only when every sample in the frame is exactly `0`; no threshold is used. |
 | `frame_y` | `(n_frames,)` | `bool` | `True` for frames from the `Rapper` folder; `False` otherwise. |
 | `frame_number` | `(n_frames,)` | `int32` | One-based frame number within its source recording. |
 | `frame_path_encoding` | `(n_frames,)` | `uint8` | Encoded source path for each frame. |
@@ -67,6 +68,7 @@ import numpy as np
 
 with np.load("preprocessing-01-framing.npz", allow_pickle=False) as data:
     frames = data["frame"]
+    is_silent = data["is_silent"]
     labels = data["frame_y"]
     frame_numbers = data["frame_number"]
     path_codes = data["frame_path_encoding"]
